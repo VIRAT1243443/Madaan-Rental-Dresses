@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>#1 Rental Dresses in Ambad</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --glass: rgba(255, 255, 255, 0.45);
+            --border: rgba(255, 255, 255, 0.6);
+            --primary: #2c3e50;
+            --wa-green: #25D366;
+            --gold: #f39c12;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(-45deg, #ff9a9e, #fecfef, #a1c4fd, #c2e9fb);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            min-height: 100vh;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container { display: flex; flex-direction: column; align-items: center; padding: 10px 0 100px 0; }
+        .view { width: 100%; display: none; }
+        .view.active { display: block; animation: fadeIn 0.4s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .glass-panel {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 20px;
+            margin: 10px auto;
+            max-width: 1000px;
+            width: 92%;
+            box-sizing: border-box;
+        }
+
+        h1 { font-size: 2.2rem; text-align: center; color: var(--primary); margin: 0; }
+        .address { text-align: center; color: #444; margin-top: 8px; font-size: 0.9rem; font-weight: 500; }
+
+        .badges { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 15px 0; }
+        .badge { background: white; padding: 4px 12px; border-radius: 50px; font-size: 0.75rem; font-weight: 600; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+
+        .btn { cursor: pointer; border: none; border-radius: 50px; font-weight: 600; transition: 0.3s; text-decoration: none; display: flex; align-items: center; justify-content: center; text-align: center; }
+        .wa-btn { background: var(--wa-green); color: white; padding: 14px 28px; font-size: 1rem; margin: 10px auto; width: 85%; max-width: 300px; }
+        .see-more-btn { background: white; color: var(--primary); padding: 12px 25px; margin: 20px auto; border: 1px solid var(--border); width: fit-content; }
+        .back-btn { background: var(--primary); color: white; padding: 10px 20px; margin-bottom: 15px; width: fit-content; }
+
+        .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; width: 100%; }
+        .card { background: rgba(255,255,255,0.5); border-radius: 18px; padding: 12px; text-align: center; }
+        .card img { width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 12px; background: #eee; }
+        .card h3 { font-size: 1.1rem; margin: 12px 0; color: var(--primary); }
+
+        .stars-input { display: flex; flex-direction: row-reverse; justify-content: center; gap: 5px; font-size: 2.2rem; margin-bottom: 5px; }
+        .stars-input input { display: none; }
+        .stars-input label { color: #ccc; cursor: pointer; }
+        .stars-input label:hover, .stars-input label:hover ~ label, .stars-input input:checked ~ label { color: var(--gold); }
+
+        .review-item { background: white; padding: 15px; border-radius: 15px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: flex-start; }
+        .rev-stars { color: var(--gold); font-size: 0.8rem; }
+        .del-btn { background: none; border: none; color: #ff4757; cursor: pointer; font-size: 0.75rem; }
+
+        .floating-wa { position: fixed; bottom: 20px; right: 20px; background: var(--wa-green); color: white; width: 55px; height: 55px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; z-index: 1000; box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+        input, textarea { width: 100%; box-sizing: border-box; padding: 12px; border-radius: 10px; border: 1px solid #ddd; margin-bottom: 10px; font-family: inherit; }
+    </style>
+</head>
+<body>
+
+    <a href="https://wa.me/918329201011" class="floating-wa" target="_blank">💬</a>
+
+    <div id="homeView" class="view active">
+        <div class="container">
+            <div class="glass-panel">
+                <h1>#1 Rental Dresses</h1>
+                <p class="address">📍 Near Maharastra Dwar, in front of Amit Restro, Ambad</p>
+                <div class="badges">
+                    <span class="badge">✨ Premium Quality</span>
+                    <span class="badge">🧼 Hygienically Washed</span>
+                    <span class="badge">💰 Best Prices</span>
+                </div>
+                <a href="https://wa.me/918329201011" class="btn wa-btn">Chat with Us</a>
+            </div>
+
+            <div class="glass-panel">
+                <h2 style="text-align:center; margin-top:0;">Top Featured</h2>
+                <div class="gallery" id="frontPageGallery">
+                    </div>
+                <button class="btn see-more-btn" onclick="showView('galleryView')">See More Collection →</button>
+            </div>
+
+            <div class="glass-panel">
+                <h2 style="margin-top:0;">Reviews</h2>
+                <div id="reviewsList"></div>
+                <div style="margin-top:20px;">
+                    <div class="stars-input">
+                        <input type="radio" id="s5" name="rating" value="5"><label for="s5">★</label>
+                        <input type="radio" id="s4" name="rating" value="4"><label for="s4">★</label>
+                        <input type="radio" id="s3" name="rating" value="3"><label for="s3">★</label>
+                        <input type="radio" id="s2" name="rating" value="2"><label for="s2">★</label>
+                        <input type="radio" id="s1" name="rating" value="1"><label for="s1">★</label>
+                    </div>
+                    <input type="text" id="revName" placeholder="Name">
+                    <textarea id="revText" placeholder="Review..." rows="3"></textarea>
+                    <button class="btn" style="background:var(--primary); color:white; padding:12px; width:100%;" onclick="addReview()">Save Review</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="galleryView" class="view">
+        <div class="container">
+            <div class="glass-panel">
+                <button class="btn back-btn" onclick="showView('homeView')">← Back Home</button>
+                <h1 style="margin-bottom:20px;">Our Full Collection</h1>
+                <div class="gallery" id="fullGallery">
+                    </div>
+                <button class="btn back-btn" style="margin-top:40px;" onclick="showView('homeView')">← Back Home</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const OWNER_PASS = "1234";
+
+        // ==========================================
+        // 1. ADD YOUR FRONT PAGE (3 PHOTOS) HERE
+        // ==========================================
+        const FRONT_3_LINKS = [
+            "https://www.fancydresswale.com/cdn/shop/files/FancyDressWale-Girls-Navratri-Ghagra-Choli-Set-_-Traditional-Gujarati-Embroidered-Lehenga-Choli-with-Dupatta-_-Festive-_-Dance-Costume-for-Kids-fancydresswale.com-163694470.jpg?v=1758199438", 
+            "https://m.media-amazon.com/images/I/71ki2oCO9zL._SX679_.jpg", 
+            "https://m.media-amazon.com/images/I/61iIgfIMpAL._SL1500_.jpg.jpg"
+        ];
+        const FRONT_3_NAMES = ["Featured Lehenga", "Leopard dress", "Tiger Dress"];
+
+        // ==========================================
+        // 2. ADD YOUR GALLERY (10 PHOTOS) HERE
+        // ==========================================
+        const GALLERY_10_LINKS = [
+            "https://www.bookmycostume.com/cdn/shop/products/3279842_950x.progressive.jpg?v=1649692461", "https://www.bookmycostume.com/cdn/shop/products/3244349_791x.progressive.jpg?v=1648719762", "https://www.bookmycostume.com/cdn/shop/products/3313442_791x.progressive.jpg?v=1648403894", "https://www.bookmycostume.com/cdn/shop/files/5000195_1_a150c506-c19a-4000-b384-731bea802e12_895x.progressive.jpg?v=1751534582", "https://www.bookmycostume.com/cdn/shop/files/4000256_1_1103x.progressive.jpg?v=1752226397",
+            "https://itsmycostume.com/cdn/shop/files/gradblu-1.jpg?v=1749206921&width=1946", "https://itsmycostume.com/cdn/shop/files/2-2-1_51a31e92-4d53-45b3-a450-4bcfe5405be1.jpg?v=1749206719&width=980", "https://rentmycostume.in/wp-content/uploads/2025/06/Doctor-Coat-with-Stethescope-Set.jpg", "https://itsmycostume.com/cdn/shop/files/322.jpg?v=1749208069&width=1240", "https://itsmycostume.com/cdn/shop/files/99.jpg?v=1749208089&width=1946"
+        ];
+        const GALLERY_10_NAMES = [
+            "God Dresses#1", "God Dresses#2", "God Dresses#3", "God Dresses#4", "Shri Ganesha God Face Mask",
+            "Graduation Gown Costume", "Police Dress (all Size)", "Doctor Dress", "Mahatma Gandhi Dress", "Mangal Pandey Sepoy Dress"
+        ];
+
+        // --- Logic to Load Images ---
+        function loadImages() {
+            // Load Front Page
+            const frontDiv = document.getElementById('frontPageGallery');
+            FRONT_3_LINKS.forEach((link, i) => {
+                frontDiv.innerHTML += `<div class="card"><img src="${link}" onerror="this.src='https://via.placeholder.com/300x400?text=Top+${i+1}'"><h3>${FRONT_3_NAMES[i]}</h3></div>`;
+            });
+
+            // Load Gallery
+            const galleryDiv = document.getElementById('fullGallery');
+            GALLERY_10_LINKS.forEach((link, i) => {
+                galleryDiv.innerHTML += `
+                    <div class="card">
+                        <img src="${link}" onerror="this.src='https://via.placeholder.com/300x400?text=Gallery+${i+1}'">
+                        <h3>${GALLERY_10_NAMES[i]}</h3>
+                        <a href="https://wa.me/918329201011?text=Hi, I want to rent the ${GALLERY_10_NAMES[i]}" class="btn" style="background:var(--wa-green); color:white; padding:8px; font-size:0.8rem; margin-top:5px;" target="_blank">Enquire Now</a>
+                    </div>`;
+            });
+        }
+
+        function showView(id) {
+            document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            window.scrollTo(0,0);
+        }
+
+        function loadReviews() {
+            const list = document.getElementById("reviewsList");
+            const reviews = JSON.parse(localStorage.getItem("dress_revs_v4")) || [];
+            list.innerHTML = reviews.length ? "" : "<p style='text-align:center; color:#777;'>No reviews yet.</p>";
+            reviews.forEach((r, i) => {
+                let stars = '★'.repeat(r.rating) + '☆'.repeat(5 - r.rating);
+                const div = document.createElement("div");
+                div.className = "review-item";
+                div.innerHTML = `<div><div class="rev-stars">${stars}</div><strong>${r.name}</strong><p style="margin:4px 0 0 0; color:#444; font-size:0.9rem;">${r.text}</p></div>
+                                 <button class="del-btn" onclick="delReview(${i})">Delete</button>`;
+                list.appendChild(div);
+            });
+        }
+
+        function addReview() {
+            const name = document.getElementById("revName").value;
+            const text = document.getElementById("revText").value;
+            const rating = document.querySelector('input[name="rating"]:checked')?.value || 5;
+            if(!name || !text) return alert("Please enter name and review!");
+            const reviews = JSON.parse(localStorage.getItem("dress_revs_v4")) || [];
+            reviews.unshift({name, text, rating: parseInt(rating)});
+            localStorage.setItem("dress_revs_v4", JSON.stringify(reviews));
+            document.getElementById("revName").value = "";
+            document.getElementById("revText").value = "";
+            loadReviews();
+        }
+
+        function delReview(i) {
+            if(prompt("Enter Owner Password:") === OWNER_PASS) {
+                const reviews = JSON.parse(localStorage.getItem("dress_revs_v4"));
+                reviews.splice(i, 1);
+                localStorage.setItem("dress_revs_v4", JSON.stringify(reviews));
+                loadReviews();
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            loadImages();
+            loadReviews();
+        });
+    </script>
+</body>
+</html>
